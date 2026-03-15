@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Australian fuel cost calculator. Estimate petrol, diesel, LPG and E10 trip costs. Calculate fuel consumption in litres per 100km, compare fuel types, and plan road trip and commute expenses across Australia.">
+    <meta name="keywords" content="fuel cost calculator, Australia, petrol price, diesel, LPG, E10, fuel consumption, litres per 100km, fuel excise, road trip, commute cost">
+    <meta name="author" content="DarnOsint">
+    <title>Australian Fuel Cost Calculator 2025 | Free Petrol & Diesel Trip Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Australian Fuel Cost Calculator</h1>
+            <p class="subtitle">Estimate your petrol, diesel, LPG & E10 trip costs across Australia</p>
+        </header>
+
+        <main>
+            <section class="calculator-section">
+                <h2>Trip Fuel Calculator</h2>
+                <form id="fuel-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fuel-type">Fuel Type</label>
+                            <select id="fuel-type">
+                                <option value="unleaded91">Unleaded 91</option>
+                                <option value="premium95">Premium 95</option>
+                                <option value="premium98">Premium 98</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="lpg">LPG</option>
+                                <option value="e10">E10</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="distance">Distance (km)</label>
+                            <input type="number" id="distance" min="0" step="any" placeholder="e.g. 350" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="consumption">Fuel Consumption (L/100km)</label>
+                            <input type="number" id="consumption" min="0" step="any" placeholder="e.g. 8.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fuel-price">Fuel Price (cents/litre)</label>
+                            <input type="number" id="fuel-price" min="0" step="any" placeholder="e.g. 195" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trip-type">Trip Type</label>
+                            <select id="trip-type">
+                                <option value="oneway">One-Way</option>
+                                <option value="return">Return</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-calculate">Calculate Fuel Cost</button>
+                </form>
+
+                <div id="results" class="results hidden">
+                    <h3>Trip Results</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <span class="result-label">Total Distance</span>
+                            <span class="result-value" id="result-distance">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Fuel Needed</span>
+                            <span class="result-value" id="result-fuel">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Total Cost</span>
+                            <span class="result-value" id="result-cost">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Cost per km</span>
+                            <span class="result-value" id="result-cpk">—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="commute-section">
+                <h2>Weekly Commute Calculator</h2>
+                <p class="section-desc">Enter how many days per week you drive this trip to estimate ongoing fuel costs.</p>
+                <div class="form-grid commute-grid">
+                    <div class="form-group">
+                        <label for="commute-days">Commute Days per Week</label>
+                        <input type="number" id="commute-days" min="1" max="7" step="1" placeholder="e.g. 5" value="5">
+                    </div>
+                    <div class="form-group btn-group">
+                        <button type="button" id="btn-commute" class="btn-calculate btn-secondary" disabled>Calculate Commute Costs</button>
+                    </div>
+                </div>
+
+                <div id="commute-results" class="results hidden">
+                    <h3>Commute Cost Estimates</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <span class="result-label">Weekly Cost</span>
+                            <span class="result-value" id="commute-weekly">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Monthly Cost</span>
+                            <span class="result-value" id="commute-monthly">—</span>
+                        </div>
+                        <div class="result-card">
+                            <span class="result-label">Annual Cost</span>
+                            <span class="result-value" id="commute-annual">—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="comparison-section">
+                <h2>Fuel Type Cost Comparison</h2>
+                <p class="section-desc">Compare trip costs across all fuel types using current average Australian prices.</p>
+                <div id="comparison-table-wrapper" class="hidden">
+                    <table id="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Fuel Type</th>
+                                <th>Avg Price (c/L)</th>
+                                <th>Fuel Needed (L)</th>
+                                <th>Trip Cost (AUD)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built by <strong>DarnOsint</strong> &middot; 100% free &middot; No data leaves your browser</p>
+            <p class="donate">
+                Support this tool &mdash;
+                BTC: <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code> &middot;
+                SOL: <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
